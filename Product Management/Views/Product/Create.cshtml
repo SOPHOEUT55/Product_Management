@@ -1,15 +1,37 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Product_Management.Models.Product
 @{
+    ViewData["Title"] = "Create Product";
 }
-<h1>Create Product</h1>
-<p>Please Create Product</p>
-<form action="" method="post">
-    <label>Product_Id</label>
-    <input type="text" name="Product_Id" />
-    <label>Product_Name</label>
-    <input type="text" name="Product_Name" />
-    <label>Product_Price</label>
-    <input type="text" name="Product_Price" />
-</form>
+<h2>Create Product</h2>
+@Html.ValidationSummary(true,"",new {@class ="text-danger"})
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+    </div>
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+
+    </div>
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+
+    </div>
+    <div class="form-group">
+        <label>Image</label>
+        <input type="file" name="ImageFile" class="form-control" />
+        
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to Product List</a>
+    
+  </form>
+
+  
